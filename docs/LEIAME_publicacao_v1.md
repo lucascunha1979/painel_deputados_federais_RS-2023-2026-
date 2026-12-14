@@ -1,0 +1,5 @@
+# Publicação do painel como artefato (14/12/2026)
+Motivo: o HTML tinha 24,5 MB e o limite da página é 16 MB. Solução: dados separados em 3 JSON (<12,1 MB cada) e página de 69 KB que os carrega por fetch relativo.
+Passos: (1) python3 -I gera_painel_html_v6.py ... -> painel_rs_v13_teste.html; (2) python3 -I prepara_publicacao_v2.py painel_rs_v13_teste.html publicar_v13 (tira doctype/html/head/body, adiciona meta de busca, torna o script assíncrono e remove 12 caracteres U+FFFD que vinham ilegíveis nas descrições de eventos; v1 mantido); (3) teste local com servidor HTTP em utf-8 (390 e 1200 px, rotas #/emendas, #/promessas, #/votacoes, 0 erros); (4) publicação com Artifact (index.html + dados_1..3.json).
+Limites conhecidos: carga inicial de ~24 MB; fotos dos deputados (host da Câmara) podem ser bloqueadas pela política da página e aparecem como iniciais; links "#/..." funcionam dentro da página mas o endereço copiado não leva direto a uma rota; artefato é PRIVADO até a dona compartilhar.
+URL: https://claude.ai/artifact/M4x4wB3DzHoMGushE7bW8T (versão 1). Atualizar = publicar de novo o mesmo index.html.

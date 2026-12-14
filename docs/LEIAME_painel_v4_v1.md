@@ -1,0 +1,9 @@
+# Painel v4 — 31 deputados RS, 2023–2026 (14/12/2026)
+Arquivos: modelo_painel_v4.html (template, derivado do v2), gera_painel_html_v2.py (gerador), painel_rs_v4_teste.html (saída, 22 MB, offline).
+Replicar: `python3 -I gera_painel_html_v2.py dados_zip_modulo2_20261214 SAIDA.html modelo_painel_v4.html ../11-modulo4/dados_blocoB_20261214 [PASTA_COM_m4_proposicoes_temas_*.csv]`
+Entradas: zip do Módulo 2 v2/v3 (2023–2026, 31 deputados; despesas de 30 — falta Sanderson até o zip corrigido), Bloco B (votos Plenário), Bloco D (temas, opcional).
+Páginas: Deputados (home v1), Ranking (colunas ordenáveis, sem nota), Comparar, Votações (+ detalhe por partido), Benefício próprio (14 votações, lista do Fato Carimbado), Sobre; abas por deputado do painel 1 (Resumo com cota/mês, participação e benefício; Votos com filtros Ano/Voto/Tema/Benefício; demais abas inalteradas).
+Mudanças vs v2: votos = Plenário 2023–2026 (Bloco B), 4 deputados que votaram como suplentes e não estão nos 31 perfis ficam fora (aviso nos dados); rótulo "autor ou coautor".
+ACHADO — sinal do valorLiquido: a API em 14/12/2026 devolve valorLiquido negativo em ~85% dos documentos (confirmado por consulta direta no Chrome); em 27/10 vinha positivo. Normalização aplicada só no gerador: sinal(valorDocumento) × |valorLiquido|; confere com 27/10 em 99,94% de 38.824 documentos casados. CSV brutos mantidos. Causa na fonte NÃO verificada.
+Testes (Playwright): 0 erros de console; Zucco: 1.112 votos/95,6%/8 de 14; total cota R$ 1.449.536,82 igual ao cálculo em Python; cota média R$ 31.511,67/mês (soma ÷ 46 meses com despesa); sem overflow em 390 px; filtro de tema testado com temas FALSOS descartados (nenhum dado de tema real ainda).
+Pendências: zip Módulo 2 com Sanderson; zip Bloco D (temas); emendas (fonte e termos não verificados); salário/equipe (fonte não verificada); denominador de participação ajustado ao exercício; 8.794 linhas de despesa idênticas não removidas (causa não verificada).
